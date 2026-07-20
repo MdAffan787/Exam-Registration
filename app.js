@@ -1,10 +1,10 @@
-const express =require('express');
-require('dotenv').config();
-const app =express();
-const bodyParser = require("body-parser");
+require("dotenv").config();
 
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+const express =require('express');
+
+const app =express();
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 const db = require('./config/mongooseConnect');
 const createDefaultAdmin = require("./config/createDefaultAdmin");
 

@@ -112,5 +112,3 @@ Day 15: Deployment
 
 
 
-
-name,fatherName,dateOfBirth, Phone,email, password:hash, usnNumber, semester,branch,image,  address, Aadhar,

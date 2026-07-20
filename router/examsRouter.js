@@ -19,6 +19,11 @@ router.get('/registration/:examId/:studentId',isLogin, async function(req,res)
 });
 
 
+router.get("/studentApplied/:examId",adminIsLogin,async (req,res)=>{
+    const exam=await examModel.findOne({examId:req.params.examId}).populate("students");
+   
+    res.render("studentAppliedForExam",{students:exam.students});
+})
 
 
 module.exports = router;

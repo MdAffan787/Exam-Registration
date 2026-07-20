@@ -537,3 +537,73 @@ footer {
         transition: none !important; /* Remove transitions */
     }
 }
+
+/* ===== SUBMIT BUTTON DISABLED STATE ===== */
+input[type="submit"]:disabled {
+    background: linear-gradient(135deg, #b5b5b5, #9e9e9e);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.8;
+}
+
+/* ===== OTP BUTTONS ===== */
+button {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1rem;
+    margin-top: 0.5rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(23, 162, 184, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ===== OTP INPUT ===== */
+input[type="otp"] {
+    width: 150px;
+    padding: 0.6rem;
+    border: 2px dashed #17a2b8;
+    border-radius: 5px;
+    font-size: 1rem;
+    text-align: center;
+    letter-spacing: 4px;
+    margin-top: 0.5rem;
+}
+
+/* ===== VERIFIED / ERROR STATES (OPTIONAL – FOR FUTURE USE) ===== */
+.verified {
+    border-color: #28a745 !important;
+    background: #eafaf1;
+}
+
+.not-verified {
+    border-color: #dc3545 !important;
+    background: #fdecea;
+}
+
+/* ===== SMALL SPACING FIX ===== */
+button + input,
+input + button {
+    margin-left: 0.5rem;
+}
+
+/* ===== MOBILE OTP STACKING ===== */
+@media (max-width: 480px) {
+    button,
+    input[type="otp"] {
+        width: 100%;
+        margin-left: 0;
+    }
+}

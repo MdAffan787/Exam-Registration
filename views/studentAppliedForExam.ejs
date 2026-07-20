@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student list</title>
+    <link rel="stylesheet" href="/css/studentAppliedForExam.css">
+
+</head>
+<body>
+   <table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>USN</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <% if (students && students.length > 0) { %>
+            <% students.forEach((student, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= student.name %></td>
+                    <td><%= student.email %></td>
+                    <td><%= student.usnNumber %></td>
+                </tr>
+            <% }) %>
+        <% } else { %>
+            <tr>
+                <td colspan="4">No students registered</td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+
+    <script src="script.js"></script>
+</body>
+</html>   

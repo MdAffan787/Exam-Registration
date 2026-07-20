@@ -17,7 +17,7 @@
 
     <main>
         <div class="create">
-            <form action="/student/create" method="post"  enctype="multipart/form-data">
+            <form id="studentForm" action="/student/create" method="post"  enctype="multipart/form-data">
                 <section class="basic">
                     <h1>Basic Details</h1> 
                     <label>your name</label>
@@ -27,9 +27,15 @@
                 <label>your Date of birth</label>
                 <input type="Date" name="dateOfBirth">
                  <label>your phone number</label>
-                <input type="tel" name="phone">
+                <input type="tel" id="phone" name="phone">
+                <button type="button" id="phnOtpGnrtr">Get OTP</button>
+                <input type="otp" id="phoneOtp">
+                <button type="button" id="checkPhnOtp">check</button>
                 <label>email</label>
-                <input type="email" name="email">
+                <input type="email" id="email" name="email">
+                 <button type="button" id="emailOtpGnrtr">Get OTP</button>
+                <input type="otp" id="emailOtp">
+                <button type="button" id="checkEmailOtp">check</button>
                 <label>set a password</label>
                 <input type="password" name="password">
 
@@ -62,9 +68,7 @@
                 <input type="Number" name="aadhar">
                 </section>
             </section>
-            <input type="submit" value="create">
-                
-
+            <input type="submit" id="smbt" value="create">
 
             </form>
             
@@ -75,7 +79,8 @@
     <footer>
         <small>&copy; <%= new Date().getFullYear() %> Exam Registration</small>
     </footer>
-
-    <script src="/js/main.js"></script>
+   <script src="/js/studentCreate.js">
+   </script>
+   
 </body>
 </html>

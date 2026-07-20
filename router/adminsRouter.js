@@ -12,6 +12,8 @@ let exams=await examModel.find()
      res.render("adminHome.ejs",{exams,admin:req.admin});
 })
 
+
+
 router.post("/login", loginAdmin);
 router.get("/logout", logout);
 

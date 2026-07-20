@@ -444,3 +444,57 @@ footer {
     margin: 0 0.6rem;
   }
 }
+/* === REGISTERED EXAMS SECTION === */
+.registerd-exam {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #e0e0e0;
+}
+
+.registerd-exam > h1 {
+  font-size: 1.6rem;
+  color: #2e7d32;
+  margin-bottom: 1.2rem;
+}
+
+/* Grid for registered exams */
+.studentApliedExams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Registered exam card style */
+.studentApliedExams .exam {
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+  border-left: 6px solid #2e7d32;
+  position: relative;
+}
+
+/* Registered badge */
+.studentApliedExams .exam::after {
+  content: "REGISTERED";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #2e7d32;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Disable hover lift for registered exams */
+.studentApliedExams .exam:hover {
+  transform: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Empty registered exams message */
+.studentApliedExams > div {
+  text-align: center;
+  color: #777;
+  grid-column: 1 / -1;
+}

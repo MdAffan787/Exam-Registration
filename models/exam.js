@@ -44,12 +44,8 @@ const examSchema=mongoose.Schema({
     },
     students:[{
         type:mongoose.Schema.Types.ObjectId,
-        unique: true,
                 ref:"student",
-                
-
-    }]
-   
+    }],
 })
 
 module.exports=mongoose.model("exam",examSchema);

@@ -8,8 +8,8 @@
 </head>
 <body>
     <% if (success && success.length > 0) { %> 
-        <div class="alert success"
-        ><%= success %>
+        <div class="alert success">
+            <%= success %>
     </div>
      <% } %>
      <% if (error && error.length > 0) { %> 
@@ -35,9 +35,11 @@
                         <div class="exam">
                             <h1><%= exam.examId %></h1>
                             <h2>Start Date: <%= exam.registerStartDate %></h2>
-                            <h6>Fee: ₹<%= exam.fee %></h6>
-                            <h6>registerd student <%= exam.students.length %></h6>
-                            <a href="/exam/registration/<%= exam.examId %>">Register</a>
+                            <h3>Fee: ₹<%= exam.fee %></h6>
+                          <a href="/exam/studentApplied/<%=exam.examId%>"><h3>registerd student <%= exam.students.length %></h6>
+                            
+                            </a>
+
                         </div>
                     <% }) %>
                 <% } else { %>

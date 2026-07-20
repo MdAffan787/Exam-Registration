@@ -44,6 +44,30 @@
                     </div>
                 <% } %>
             </div>
+            <div class="registerd-exam">
+                <h1>Your registerd exams</h1>
+           <div class="studentApliedExams">
+            <% if (appliedExams && appliedExams.length > 0) { %>
+                    <% appliedExams.forEach((exam) => { %>
+                        
+                        <div class="exam">
+                            <h1>the <%= exam.examId %>  registration</h1>
+                            <h2>end Date is: <%= exam.registerLastDate %></h2>
+                            <h6>Fee: ₹<%= exam.fee %></h6>
+                            
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div>
+                        <h1>No exams are registerd</h1>
+                    </div>
+                <% } %>
+            
+
+
+            </div>
+        </div>
+
         </div>
     </main>
 

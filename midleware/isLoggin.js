@@ -7,8 +7,8 @@ const studentModel=require('../models/student');
  {
     if(!req.cookies.token)
     {
-        res.send("you have to login")
-        res.redirect('/');
+        req.flash("error","you have to loggin")
+        res.redirect('/student');
     }
     try{
         let decoded=jwt.verify(req.cookies.token,process.env.JWT_KEY);

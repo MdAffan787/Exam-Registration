@@ -48,7 +48,6 @@ const studentSchema=mongoose.Schema({
     exams:[{
         type:mongoose.Schema.Types.ObjectId,
         ref:"exam",
-        unique: true,
     }],
     date:{
         type:Date,
