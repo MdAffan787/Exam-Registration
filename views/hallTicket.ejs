@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hall Ticket</title>
+
+    <link rel="stylesheet" href="/css/hallTicket.css">
+</head>
+
+<body>
+
+<div class="hall-ticket">
+
+    <h1>COLLEGE EXAMINATION HALL TICKET</h1>
+
+    <hr>
+
+    <h2>Student Details</h2>
+
+    <table>
+
+        <tr>
+            <td>Name</td>
+            <td><%= registration.student.name %></td>
+        </tr>
+
+        <tr>
+            <td>USN</td>
+            <td><%= registration.student.usn %></td>
+        </tr>
+
+        <tr>
+            <td>Semester</td>
+            <td><%= registration.student.semester %></td>
+        </tr>
+
+        <tr>
+            <td>Branch</td>
+            <td><%= registration.student.branch %></td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <h2>Exam Details</h2>
+
+    <table>
+
+        <tr>
+            <td>Exam</td>
+            <td><%= registration.exam.examCode %></td>
+        </tr>
+
+        <tr>
+            <td>Fee Paid</td>
+            <td>₹<%= registration.payment.amount %></td>
+        </tr>
+
+        <tr>
+            <td>Payment Status</td>
+            <td><%= registration.payment.status %></td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <h2>Subjects</h2>
+
+    <table border="1">
+
+        <tr>
+
+            <th>Code</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Duration</th>
+
+        </tr>
+
+        <% registration.exam.subjects.forEach(subject=>{ %>
+
+        <tr>
+
+            <td><%= subject.subjectCode %></td>
+
+            <td><%= subject.subjectName %></td>
+
+            <td><%= subject.examDate %></td>
+
+            <td><%= subject.duration %> Hours</td>
+
+        </tr>
+
+        <% }) %>
+
+    </table>
+
+    <br>
+
+    <button onclick="window.print()">
+
+        Download Hall Ticket
+
+    </button>
+
+</div>
+
+</body>
+</html>

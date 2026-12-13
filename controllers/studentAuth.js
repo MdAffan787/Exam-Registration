@@ -1,6 +1,6 @@
 
 const bcrypt=require('bcrypt');
-const studentModel=require("../models/student")
+const prisma = require("../config/prisma");
 const {generateToken}=require("../utils/generateToken")
 
 const examModel=require('../models/exam');
@@ -12,32 +12,37 @@ const otpModel=require("../models/otp");
 
 
 module.exports.createStudent=[upload.single("image"),async function(req,res){
-    let{name,fatherName,dateOfBirth,phone,email,password,usnNumber,semester,branch,image,address,aadhar}=req.body;
+    let{name,fatherName,dateOfBirth,phone,email,password,usnNumber,semester,branch,address,aadhar}=req.body;
    
     try{
-        let student=await studentModel.findOne({email});
-        if(!student)
+        const stu = await prisma.student.findUnique({
+  where: {
+    email: email,
+  },
+});
+        if(!stu)
         {
             let salt=await bcrypt.genSalt(10);
             let hash=await bcrypt.hash(password,salt);
-           let student=await studentModel.create({
-                name,
-                fatherName,
-                dateOfBirth,
-                phone,
-                email,
-                password:hash,
-                usnNumber,
-                semester,
-                branch,
-                image: req.file.filename,
-                address:{
-                    dist:address.dist,
-                    city:address.city,
-                    pincode:address.pincode,
-                },
-                aadhar,
-            });
+           const student = await prisma.student.create({
+  data: {
+    name,
+    fatherName,
+    dateOfBirth: new Date(dateOfBirth),
+    phone: String(phone),
+    email,
+    password: hash,
+    usn: usnNumber,
+    semester: Number(semester),
+    branch,
+    image: req.file ? req.file.filename : null,
+    city: address.city,
+    district: address.dist,
+    pincode: String(address.pincode),
+    aadhar: String(aadhar),
+    isVerified: true
+  }
+});
             let token=generateToken(student);
              res.cookie("token",token);
               res.redirect("/student/home");
@@ -58,28 +63,27 @@ module.exports.createStudent=[upload.single("image"),async function(req,res){
 module.exports.loginStudent=async function(req,res){
     let{email,password}=req.body;
     try{
-        let student=await studentModel.findOne({email});
+        let student=await prisma.student.findUnique({
+            where:{
+                email:email,
+            }
+        });
         if(!student){
             req.flash("error","email or password is incorrect");
             return res.redirect("/student");
         }
-        
-            bcrypt.compare(password,student.password,async function(err,result)
-        {
-            if(result)
-            {
-                let token=generateToken(student);
-                res.cookie("token",token);
-              
-             res.redirect("/student/home");
-            }
-            else
-            {
-                console.log("student is exist");
-               req.flash("error","email or password incorrect.");
-               res.redirect("/student");
-            }
-        })
+        bcrypt.compare(password, student.password, function(err, result) {
+
+
+    if (result) {
+        let token = generateToken(student);
+        res.cookie("token", token);
+        return res.redirect("/student/home");
+    }
+
+    req.flash("error", "Email or password is incorrect.");
+    return res.redirect("/student");
+});
         
     }
     catch(err){
@@ -96,7 +100,11 @@ res.redirect('/');
 module.exports.otpPhSend=async function(req,res)
 {
      const { phone } = req.body;
-      student=await studentModel.findOne({phone});
+      student=await prisma.student.findUnique({
+        where:{
+            phone:String(phone)
+        }
+      });
       if(student)
       {
         return res.json({message:"phone number is alrady exist!"});
@@ -104,38 +112,58 @@ module.exports.otpPhSend=async function(req,res)
     
       const otp=generateOTP();
      
-       await otpModel.deleteMany({type:"phone",value:phone})
-         await otpModel.create({
-        type: "phone",
-        value: phone,
-        otp,
-        expiresAt: Date.now() + 5 * 60 * 1000
+       await prisma.Otp.deleteMany({
+       where: {
+          type:"PHONE",
+          value:phone
+  }
+})
+         await prisma. Otp.create({
+          data:{
+            type: "PHONE",
+            value: phone,
+            otp,
+            expiresAt: Date.now() + 5 * 60 * 1000
+          }
+        
       });
        console.log("Phone OTP (for testing):", otp);
         res.json({ message: "Phone OTP sent" });
     
 }
+
+
+
 module.exports.verifyPhOtp=async function(req,res)
 {
     const {phone,phoneOtp}=req.body;
       
-       const record=await otpModel.findOne({
-       type:"phone",
+       const record=await prisma.Otp.findUnique({
+       where:{
+        type:"PHONE",
        value:phone,
        otp:phoneOtp,
        expiresAt: { $gt: Date.now() }
+       }
        });
          if (!record) {
         return res.json({ verified: false });
       }
-      await otpModel.deleteMany({ value: phone, type: "phone" });
+      await prisma.Otp.deleteMany(
+        {where:{ value: phone, type: "phone" }});
       return res.json({verified:true})
 }
+
+
 
 module.exports.sendEmailOtp=async function(req,res)
 {
     const { email } = req.body;
-            student=await studentModel.findOne({email});
+            student=await prisma.student.findUnique({
+                where:{
+                    email:email,
+                }
+            });
             if(student)
             {
               return res.json({message:"email id is alrady exist!"});
@@ -143,31 +171,44 @@ module.exports.sendEmailOtp=async function(req,res)
           
             const otp=generateOTP();
            
-             await otpModel.deleteMany({type:"email",value:email})
-               await otpModel.create({
-              type: "email",
+             await prisma.Otp.deleteMany(
+             { where:
+              {type:"EMAIL",
+                value:email}}
+              )
+
+
+               await prisma.Otp.create({
+             data:
+              {type: "EMAIL",
               value: email,
               otp,
-              expiresAt: Date.now() + 5 * 60 * 1000
+              expiresAt: Date.now() + 5 * 60 * 1000}
             });
              console.log("Email OTP (for testing):", otp);
               res.json({ message: "email OTP sent" });
           
 }
 
+
+
 module.exports.verifyEmailOtp=async function(req,res)
 {
     const {email,emailOtp}=req.body;
       
-       const record=await otpModel.findOne({
-       type:"email",
+       const record=await prisma.Otp.findUnique({
+       data:
+      { type:"EMAIL",
        value:email,
        otp:emailOtp,
-       expiresAt: { $gt: Date.now() }
+       expiresAt: { $gt: Date.now() }}
        });
          if (!record) {
         return res.json({ verified: false });
       }
-      await otpModel.deleteMany({ value: email, type: "email" });
+      await prisma.Otp.deleteMany({
+        where : { 
+          value: email, 
+          type: "EMAIL" }});
       return res.json({verified:true});
 }

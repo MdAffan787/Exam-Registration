@@ -1,49 +1,60 @@
-
-const bcrypt=require('bcrypt');
-const adminModel=require("../models/admin")
-const {generateToken}=require("../utils/generateToken")
-const jwt=require("jsonwebtoken")
-const examModel=require('../models/exam');
+const bcrypt = require("bcrypt");
+const prisma = require("../config/prisma");
+const { generateToken } = require("../utils/generateToken");
 
 
 
+module.exports.loginAdmin = async function (req, res) {
 
-module.exports.loginAdmin=async function(req,res)
-{
-    let{email,password}=req.body;
-    let admin=await adminModel.findOne({email});
-    let exams=await examModel.find();
-        if(!admin){
-           req.flash("error","email or password incorrect.")
-             return res.redirect("/admin");
+    const { email, password } = req.body;
+
+    try {
+
+        const admin = await prisma.admin.findUnique({
+            where: {
+                email
             }
-    try{
-            bcrypt.compare(password,admin.password,function(err,result)
-        {
-            if(result)
-            {
-                let token=generateToken(admin);
-                res.cookie("token",token);
-                req.flash("success","successfully login")
-                res.redirect("/admin/home");
-            }
-            else
-            {
-               req.flash("error","email or password incorrect.")
-             res.redirect("/admin");
-            }
-        })
-    }
-    catch(err)
-    {
+        });
+
+        if (!admin) {
+            req.flash("error", "Email or password incorrect.");
+            return res.redirect("/admin");
+        }
+
+        const result = await bcrypt.compare(password, admin.password);
+
+        if (!result) {
+            req.flash("error", "Email or password incorrect.");
+            return res.redirect("/admin");
+        }
+
+        const token = generateToken(admin);
+
+        res.cookie("token", token);
+
+        req.flash("success", "Successfully logged in.");
+
+        return res.redirect("/admin/home");
+
+    } catch (err) {
+
         console.log(err.message);
-       res.redirect('/');
 
+        req.flash("error", "Something went wrong.");
+
+        return res.redirect("/admin");
     }
-}
+};
 
-module.exports.logout= function(req,res)
-{
-res.clearCookie("token");
-res.redirect('/');
-}
+
+
+ 
+module.exports.logout = function (req, res) {
+
+    res.clearCookie("token");
+
+    res.redirect("/");
+};
+
+
+

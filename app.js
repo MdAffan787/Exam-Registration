@@ -12,8 +12,7 @@ const cookieParser=require('cookie-parser');
 app.use(cookieParser());
 const path=require('path');
 app.set("view engine","ejs");
-app.use(express.json());
-app.use(express.urlencoded({extended : true}));
+
 app.use(express.static(path.join(__dirname,'public')));
 
 const session=require("express-session");
@@ -37,6 +36,8 @@ const studentsRouter=require("./router/studentsRouter");
 const adminsRouter=require("./router/adminsRouter");
 const examsRouter=require("./router/examsRouter");
 const paymentRouter=require("./router/paymentRouter");
+const HalltitetRouter=require("./router/halltiketRouter");
+
 
 
 
@@ -45,6 +46,7 @@ app.use('/student',studentsRouter);
 app.use('/admin',adminsRouter);
 app.use('/exam',examsRouter);
 app.use('/payment',paymentRouter)
+app.use('/hallticket', HalltitetRouter);
 
 db.once("open", async () => {
   console.log("✅ MongoDB Connected!");
@@ -55,4 +57,4 @@ db.once("open", async () => {
 app.listen(3000,function()
 {
     console.log("its running!");
-})
+}) 

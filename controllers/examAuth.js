@@ -1,24 +1,31 @@
+const prisma = require("../config/prisma");
 
+module.exports.createExam = async function (req, res) {
 
-const examModel=require('../models/exam');
+    const {
+        examId,
+        semester,
+        branch,
+        subject,
+        registerStartDate,
+        registerLastDate,
+        fee
+    } = req.body;
 
+    const subjects = [subject];
 
+    await prisma.exam.create({
+        data: {
+            examCode: examId,
+            semester: Number(semester),
+            branch,
+            subjects,
+            registrationStart: new Date(registerStartDate),
+            registrationEnd: new Date(registerLastDate),
+            fee: Number(fee)
+        }
+    });
 
-module.exports.createExam=async function(req,res){
-let{examId, semester, branch,subject,registerStartDate,registerLastDate,fee}=req.body;
-let subjects = [subject];
-let exam=await examModel.create({
-    examId,
-    semester,
-    branch,
-    subjects,
-    registerStartDate,
-    registerLastDate,
-    fee
-})
-req.flash("success","exam was create successfully");
-res.redirect("/admin/home")
+    req.flash("success", "Exam created successfully");
+    res.redirect("/admin/home");
 };
-module.exports.registerForExam=async function(req,res){
-
-}

@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Branch {
+  CSE
+  ECE
+  EEE
+  ME
+  CE
+  AIML
+  ISE
+}
+
+model Student {
+  id            Int            @id @default(autoincrement())
+  name          String
+  fatherName    String
+  dateOfBirth   DateTime
+  phone         String         @unique
+  email         String         @unique
+  password      String
+  usn           String         @unique
+  semester      Int
+  branch        Branch
+  image         String?
+  city          String
+  district      String
+  pincode       String
+  aadhar        String         @unique
+  isVerified    Boolean        @default(false)
+  registrations Registration[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Admin {
+  id         Int    @id @default(autoincrement())
+  name       String
+  phone      String @unique
+  email      String @unique
+  password   String
+  department String
+  post       String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Exam {
+  id Int @id @default(autoincrement())
+
+  examCode String @unique
+  semester Int
+  branch   Branch
+
+  subjects Json
+
+  registrationStart DateTime
+  registrationEnd   DateTime
+
+  fee Float
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  registrations Registration[]
+}
+
+model Registration {
+  id Int @id @default(autoincrement())
+
+  studentId Int
+  examId    Int
+
+  status String @default("REGISTERED")
+
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id])
+  exam    Exam    @relation(fields: [examId], references: [id])
+
+  payment    Payment?
+  hallTicket HallTicket?
+
+  @@unique([studentId, examId])
+}
+
+model Payment {
+  id Int @id @default(autoincrement())
+
+  registrationId Int @unique
+
+  amount Float
+
+  transactionId String?
+
+  receipt String?
+
+  status String @default("PENDING")
+
+  paidAt DateTime?
+
+  registration Registration @relation(fields: [registrationId], references: [id])
+}
+
+model HallTicket {
+  id Int @id @default(autoincrement())
+
+  registrationId Int @unique
+
+  hallTicketNo String @unique
+
+  pdfPath String?
+
+  qrCode String?
+
+  generatedAt DateTime @default(now())
+
+  registration Registration @relation(fields: [registrationId], references: [id])
+}
+
+enum OtpType {
+  EMAIL
+  PHONE
+}
+
+model Otp {
+  id Int @id @default(autoincrement())
+
+  type OtpType
+
+  value String
+
+  otp String
+
+  expiresAt DateTime
+
+  createdAt DateTime @default(now())
+}

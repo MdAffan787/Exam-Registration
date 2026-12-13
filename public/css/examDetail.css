@@ -1,0 +1,235 @@
+/* ===== RESET ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+    color:#333;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    background:#002b5c;
+    color:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+header h1{
+    font-size:28px;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ffcb05;
+}
+
+/* ===== MAIN ===== */
+
+main{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+}
+
+/* ===== EXAM TITLE ===== */
+
+main h1{
+    color:#002b5c;
+    margin-bottom:25px;
+}
+
+/* ===== CARD ===== */
+
+.exam-info{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+.exam-info p{
+    margin:12px 0;
+    font-size:17px;
+}
+
+.exam-info strong{
+    color:#002b5c;
+}
+
+/* ===== SUBJECT TABLE ===== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+thead{
+    background:#002b5c;
+    color:white;
+}
+
+thead th{
+    padding:16px;
+    text-align:left;
+}
+
+tbody td{
+    padding:15px;
+    border-bottom:1px solid #e8e8e8;
+}
+
+tbody tr:hover{
+    background:#f8f9fc;
+}
+
+/* ===== REGISTRATION BOX ===== */
+
+.registration{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+.registration h3{
+    color:#2e7d32;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.registration p{
+    margin-bottom:25px;
+    color:#555;
+}
+
+/* ===== BUTTON ===== */
+
+button{
+    background:#002b5c;
+    color:white;
+    border:none;
+    padding:14px 40px;
+    border-radius:8px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:600;
+}
+
+button:hover{
+    background:#ffcb05;
+    color:#002b5c;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    margin-top:auto;
+    background:#002b5c;
+    color:white;
+    text-align:center;
+    padding:18px;
+}
+
+/* ===== ALERTS ===== */
+
+.alert{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:15px 25px;
+    border-radius:10px;
+    font-weight:600;
+    z-index:1000;
+    animation:fade 5s forwards;
+}
+
+.success{
+    background:#d4edda;
+    color:#155724;
+    border-left:5px solid #28a745;
+}
+
+.error{
+    background:#f8d7da;
+    color:#721c24;
+    border-left:5px solid #dc3545;
+}
+
+@keyframes fade{
+
+    0%{
+        opacity:0;
+        transform:translateX(100px);
+    }
+
+    10%{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+    90%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:translateX(100px);
+    }
+
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+}
+
+table{
+    display:block;
+    overflow-x:auto;
+}
+
+.registration{
+    padding:20px;
+}
+
+button{
+    width:100%;
+}
+
+}

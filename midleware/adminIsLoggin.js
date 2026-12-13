@@ -1,36 +1,46 @@
-const adminModel=require("../models/admin");
-const bcrypt=require("bcrypt");
- const jwt=require('jsonwebtoken');
-  const cookie=require("cookie-parser");
+const jwt = require("jsonwebtoken");
+const prisma = require("../config/prisma");
 
+module.exports.adminIsLogin = async (req, res, next) => {
 
-
-module.exports.adminIsLogin= async (req,res,next)=>{
-    
-        if(!req.cookies.token)
-    {
-        return res.redirect('/admin');
+    if (!req.cookies.token) {
+        return res.redirect("/admin");
     }
-    try{
-        let decoded=jwt.verify(req.cookies.token,process.env.JWT_KEY);
-        let admin=await adminModel
-        .findOne({email:decoded.email})
-        .select("-password")
-        if(!admin)
-        {
-        return res.redirect('/admin');
-        }
-        else{
-            req.admin=admin;
-            next();
 
+    try {
+
+        const decoded = jwt.verify(req.cookies.token, process.env.JWT_KEY);
+
+        const admin = await prisma.admin.findUnique({
+            where: {
+                id: decoded.id
+            },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                department: true,
+                post: true
+            }
+        });
+
+        if (!admin) {
+            res.clearCookie("token");
+            return res.redirect("/admin");
         }
+
+        req.admin = admin;
+
+        next();
+
+    } catch (err) {
+
+        console.log(err.message);
+
+        res.clearCookie("token");
+
+        return res.redirect("/admin");
+
     }
-        catch(err)
-        {
-            console.log(err.message);
-            res.redirect('/admin');
-        }
 
 };
-

@@ -1,64 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Exam Registration</title>
-    <link rel="stylesheet" href="/css/adminHome.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/adminHome.css">
 </head>
 <body>
-    <% if (success && success.length > 0) { %> 
-        <div class="alert success">
-            <%= success %>
-    </div>
-     <% } %>
-     <% if (error && error.length > 0) { %> 
-        <div class="alert error">
-            <%= error %>
-        </div> 
-        <% } %>
-    <header>
-        <h1>Welcome to UVCE Page</h1>
-        <nav>
-            <a href="/admin/logout">Logout</a>
-        </nav>
-    </header>
 
-    <main>
-        <div class="admin">
-            <h1>Welcome <%= admin.name %></h1>
-           
+<% if(success && success.length){ %>
+<div class="alert success">
+    <%= success %>
+</div>
+<% } %>
 
-            <div class="exams">
-                <% if (exams && exams.length > 0) { %>
-                    <% exams.forEach((exam) => { %>
-                        <div class="exam">
-                            <h1><%= exam.examId %></h1>
-                            <h2>Start Date: <%= exam.registerStartDate %></h2>
-                            <h3>Fee: ₹<%= exam.fee %></h6>
-                          <a href="/exam/studentApplied/<%=exam.examId%>"><h3>registerd student <%= exam.students.length %></h6>
-                            
-                            </a>
+<% if(error && error.length){ %>
+<div class="alert error">
+    <%= error %>
+</div>
+<% } %>
 
-                        </div>
-                    <% }) %>
-                <% } else { %>
-                    <div>
-                        <h1>No exams are going on right now.</h1>
-                    </div>
-                <% } %>
-            </div>
+<header>
 
-             <div class="createExam">
-               <a href="/exam">Create exam</a>
-            </div>
+    <h1>College Exam Registration System</h1>
+
+    <nav>
+        <a href="/admin/logout">Logout</a>
+    </nav>
+
+</header>
+
+<main>
+
+<div class="admin">
+
+    <h1>Welcome, <%= admin.name %></h1>
+
+    <br>
+
+    <!-- Dashboard Statistics -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2><%= totalStudents %></h2>
+            <p>Total Students</p>
         </div>
-    </main>
 
-    <footer>
-        <small>&copy; <%= new Date().getFullYear() %> Exam Registration</small>
-    </footer>
+        <div class="stat-card">
+            <h2><%= totalExams %></h2>
+            <p>Total Exams</p>
+        </div>
 
-    <script src="/js/main.js"></script>
+        <div class="stat-card">
+            <h2><%= totalRegistrations %></h2>
+            <p>Registrations</p>
+        </div>
+
+        <div class="stat-card">
+            <h2><%= completedPayments %></h2>
+            <p>Payments Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2><%= pendingPayments %></h2>
+            <p>Pending Payments</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>₹<%= revenue %></h2>
+            <p>Total Revenue</p>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="createExam">
+
+        <a href="/exam">
+            + Create New Exam
+        </a>
+
+    </div>
+
+    <hr>
+
+    <h2>All Exams</h2>
+
+    <div class="exams">
+
+    <% if(exams.length){ %>
+
+        <% exams.forEach(exam=>{ %>
+
+        <div class="exam">
+
+            <h2><%= exam.examCode %></h2>
+
+            <p>
+                <strong>Semester:</strong>
+                <%= exam.semester %>
+            </p>
+
+            <p>
+                <strong>Branch:</strong>
+                <%= exam.branch %>
+            </p>
+
+            <p>
+                <strong>Registration Start:</strong><br>
+                <%= exam.registrationStart.toDateString() %>
+            </p>
+
+            <p>
+                <strong>Registration End:</strong><br>
+                <%= exam.registrationEnd.toDateString() %>
+            </p>
+
+            <p>
+                <strong>Exam Fee:</strong>
+                ₹<%= exam.fee %>
+            </p>
+
+            <p>
+                <strong>Students Registered:</strong>
+                <%= exam.registrations.length %>
+            </p>
+
+            <a href="/exam/studentApplied/<%= exam.examCode %>">
+                View Registered Students
+            </a>
+
+        </div>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <div class="no-exam">
+
+            <h2>No Exams Created Yet</h2>
+
+        </div>
+
+    <% } %>
+
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+
+<small>
+
+&copy; <%= new Date().getFullYear() %>
+
+College Exam Registration System
+
+</small>
+
+</footer>
+
 </body>
 </html>
